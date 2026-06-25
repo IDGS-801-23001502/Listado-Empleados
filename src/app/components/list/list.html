@@ -1,0 +1,44 @@
+<section class="bg-white border border-gray-200 shadow-sm rounded-lg overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-gray-100 border-b border-gray-200 text-gray-700 text-sm font-semibold">
+          <th class="p-3 text-center">Num</th>
+          <th class="p-3">Nombre</th>
+          <th class="p-3">Correo</th>
+          <th class="p-3">Teléfono</th>
+          <th class="p-3">Fecha Nacimiento</th>
+          <th class="p-3">Sexo</th>
+          <th class="p-3 text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200 text-sm text-gray-600">
+        @if (employeesList.length === 0) {
+          <tr>
+            <td colspan="7" class="p-4 text-center text-gray-400 italic">No hay empleados registrados.</td>
+          </tr>
+        } @else {
+          @for (emp of employeesList; track emp.id) {
+            <tr class="hover:bg-gray-50 transition duration-150">
+              <td class="p-3 text-center font-medium text-gray-800">{{ emp.id }}</td>
+              <td class="p-3 font-medium text-gray-900">{{ emp.nombre }}</td>
+              <td class="p-3">{{ emp.correo }}</td>
+              <td class="p-3">{{ emp.tel }}</td>
+              <td class="p-3">{{ emp.fecha_nacimiento }}</td>
+              <td class="p-3">
+                <span [class]="emp.sexo === 'Masculino' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-pink-50 text-pink-700 border-pink-200'" class="px-2 py-1 text-xs font-semibold rounded-full border">
+                  {{ emp.sexo }}
+                </span>
+              </td>
+              <td class="p-3 text-center">
+                <button (click)="delete(emp.id)" class="text-red-600 hover:text-red-900 font-medium transition duration-150">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

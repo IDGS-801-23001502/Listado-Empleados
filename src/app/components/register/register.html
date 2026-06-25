@@ -1,0 +1,47 @@
+<section class="bg-white border border-gray-200 shadow-sm rounded-lg p-6 mb-6">
+  <h2 class="text-xl font-semibold text-gray-700 mb-4 pb-2 border-b">Registro de Empleado</h2>
+
+  <form (ngSubmit)="submitForm()" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium text-gray-600 mb-1">Nombre:</label>
+      <input type="text" [(ngModel)]="employeeData.nombre" name="nombre" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Ej. Eduardo Contreras" required />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-600 mb-1">Correo Electrónico:</label>
+      <input type="email" [(ngModel)]="employeeData.correo" name="correo" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="correo@gmail.com" required />
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">Teléfono:</label>
+        <input type="tel" [(ngModel)]="employeeData.tel" name="tel" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="477837465" required />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">Fecha de Nacimiento:</label>
+        <input type="date" [(ngModel)]="employeeData.fecha_nacimiento" name="fecha_nacimiento" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-600 mb-1">Sexo:</label>
+      <div class="flex gap-4 mt-1">
+        <label class="inline-flex items-center cursor-pointer">
+          <input type="radio" [(ngModel)]="employeeData.sexo" name="sexo" value="Masculino" class="text-indigo-600 focus:ring-indigo-500">
+          <span class="ml-2 text-sm text-gray-700">Masculino</span>
+        </label>
+        <label class="inline-flex items-center cursor-pointer">
+          <input type="radio" [(ngModel)]="employeeData.sexo" name="sexo" value="Femenino" class="text-indigo-600 focus:ring-indigo-500">
+          <span class="ml-2 text-sm text-gray-700">Femenino</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="flex justify-end pt-2">
+      <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-6 py-2 rounded-md shadow transition duration-200">
+        Agregar Empleado
+      </button>
+    </div>
+  </form>
+</section>
